@@ -6,6 +6,7 @@ use serde::Deserialize;
 use std::time::Duration;
 use termion::{color, style};
 use thiserror::Error;
+use unicode_width::UnicodeWidthStr;
 
 use crate::component::Component;
 use crate::config::global_config::GlobalConfig;
@@ -173,17 +174,13 @@ impl Incus {
             return Ok(());
         }
 
-        let padding = rows
-            .iter()
-            .map(|(name, _)| name.chars().count())
-            .max()
-            .unwrap_or(0);
+        let padding = rows.iter().map(|(name, _)| name.width()).max().unwrap_or(0);
 
         for (name, instance) in rows {
             println!(
                 "{indent}{name}: {padding}{color}{status}{reset}",
                 indent = " ".repeat(INDENT_WIDTH),
-                padding = " ".repeat(padding - name.chars().count()),
+                padding = " ".repeat(padding - name.width()),
                 color = status_color(&instance.status),
                 status = instance.status,
                 reset = style::Reset,
