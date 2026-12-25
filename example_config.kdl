@@ -74,6 +74,12 @@ components {
   //   stack path="~/code/rust_motd/../rust_motd" display-name="Rust Motd"
   // }
 
+  // incus {
+  //   instance name="web" display-name="Web server"
+  // }
+
+  // incus title="Colima Incus" socket="unix://~/.colima/default/incus.sock"
+
   // command "echo You can specify every component as many times as you want"
   // command "echo The order in the configuration file controls the order they are printed"
 }

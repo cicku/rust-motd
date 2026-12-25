@@ -8,6 +8,7 @@ use crate::components::docker::Docker;
 use crate::components::docker_compose::DockerCompose;
 use crate::components::fail_2_ban::Fail2Ban;
 use crate::components::filesystem::Filesystems;
+use crate::components::incus::Incus;
 use crate::components::last_login::LastLogin;
 use crate::components::last_run::LastRun;
 use crate::components::loadavg::LoadAvg;
@@ -29,6 +30,7 @@ pub enum ComponentNode {
     DockerCompose(DockerCompose),
     Fail2ban(Fail2Ban),
     Filesystems(Filesystems),
+    Incus(Incus),
     LastLogin(LastLogin),
     LastRun(LastRun),
     LoadAvg(LoadAvg),
@@ -86,6 +88,7 @@ pub fn parse_kdl(config_path: &Path, config_str: &str) -> Result<Config, KdlConf
                 ComponentNode::DockerCompose(compose) => Box::new(compose) as BoxedComponent,
                 ComponentNode::Fail2ban(fail2ban) => Box::new(fail2ban) as BoxedComponent,
                 ComponentNode::Filesystems(filesystems) => Box::new(filesystems) as BoxedComponent,
+                ComponentNode::Incus(incus) => Box::new(incus) as BoxedComponent,
                 ComponentNode::LastLogin(last_login) => Box::new(last_login) as BoxedComponent,
                 ComponentNode::LastRun(last_run) => Box::new(last_run) as BoxedComponent,
                 ComponentNode::LoadAvg(load_avg) => Box::new(load_avg) as BoxedComponent,

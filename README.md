@@ -195,6 +195,32 @@ Properties of `stack`:
 - `display-name`: The pretty name of the stack.
 - `path`: The path to the parent directory of the `docker-compose.yml` file. Supports `~` expansion.
 
+### Incus Status
+
+Displays the status of [Incus](https://linuxcontainers.org/incus/) containers and virtual machines.
+If no instances are listed, all instances are shown.
+
+Example:
+```kdl
+incus {
+  instance name="web" display-name="Web server"
+  instance name="db"
+}
+```
+
+Properties:
+- `socket`: The Incus Unix socket. Supports `~` expansion. The default is `unix:///var/lib/incus/unix.socket`. For [Colima](https://github.com/abiosoft/colima) on macOS, use `socket="unix://~/.colima/default/incus.sock"`.
+- `project`: The Incus project to query. The default is the `default` project.
+- `title`: Allows changing the title of the component. The default is `Incus`.
+- `timeout`: Timeout in seconds for the request. The default is `5`.
+
+Children:
+- `instance`: Specify once for each instance.
+
+Properties of `instance`:
+- `name`: The instance name (`NAME` column of `incus list`).
+- `display-name`: The pretty name of the instance. The default is `name`.
+
 ### Uptime
 
 Displays the uptime.

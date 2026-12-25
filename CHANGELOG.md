@@ -1,5 +1,6 @@
 # Changelog
 
+- Add `incus` component for Incus containers and virtual machines
 - Exit with a nonzero status on configuration errors
 - Fix configuration file lookup in `$XDG_CONFIG_HOME` and `$HOME/.config`
 - Reject an invalid `time-format` when loading the configuration instead of

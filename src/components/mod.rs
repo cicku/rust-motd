@@ -4,6 +4,7 @@ pub mod docker;
 pub mod docker_compose;
 pub mod fail_2_ban;
 pub mod filesystem;
+pub mod incus;
 pub mod last_login;
 pub mod last_run;
 pub mod loadavg;
