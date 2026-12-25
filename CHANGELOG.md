@@ -15,6 +15,7 @@
   configuration order
 - Report a missing Docker Compose stack or SSL certificate on its own line
   instead of hiding the whole component
+- Align Docker container and Compose stack names by display width
 - Fix crash with a small `progress-width`
 - Fix progress bar alignment with multibyte prefix and suffix characters
 - Support mount points with spaces and other characters escaped in
